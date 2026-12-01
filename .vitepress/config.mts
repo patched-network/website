@@ -22,6 +22,7 @@ export default defineConfig({
   // Archived posts link to the retired /contact page; netlify.toml redirects it.
   ignoreDeadLinks: ['/contact'],
   appearance: false,
+  markdown: { math: true }, // $…$ / $$…$$ via markdown-it-mathjax3, rendered to SVG at build
   sitemap: { hostname: SITE },
   lastUpdated: true, // git timestamps -> sitemap <lastmod>
   // Per-page description, canonical URL and Open Graph basics, so crawlers and link
