@@ -25,7 +25,7 @@ async function submit() {
 
 <template>
   <div class="subscribe">
-    <p class="lede"><strong>Updates by email.</strong> <span class="muted">New posts, rarely. No other mail.</span></p>
+    <p class="lede"><strong>Updates by email.</strong> <span class="muted">New posts, occasional. No other mail.</span></p>
     <form
       v-if="state !== 'done'"
       name="subscribe"
