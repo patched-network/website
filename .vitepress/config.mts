@@ -4,6 +4,7 @@ import path from 'node:path';
 
 const SITE = 'https://patched.network';
 const isBuild = process.argv.includes('build');
+const GOATCOUNTER = 'patchednetwork'; // site code: https://patchednetwork.goatcounter.com
 
 // Posts with `draft: true` in their frontmatter are served by `dev` but left out of builds.
 const drafts = readdirSync('content/blog')
@@ -68,6 +69,12 @@ export default defineConfig({
       {},
       "try{var t=localStorage.getItem('pn-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}",
     ],
+    // GoatCounter (no cookies). Its own site under the LettersPractice account, so the two
+    // sites' paths (both have a `/`) don't mix. Build-only, so `dev` doesn't count.
+    // count.js counts the first load; SPA navigations are counted in theme/index.ts.
+    ...(isBuild
+      ? ([['script', { 'data-goatcounter': `https://${GOATCOUNTER}.goatcounter.com/count`, async: '', src: 'https://gc.zgo.at/count.js' }]] as const)
+      : []),
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['link', { rel: 'alternate', type: 'text/markdown', title: 'llms.txt', href: '/llms.txt' }],
     ['link', { rel: 'alternate', type: 'application/rss+xml', title: 'patched.network', href: '/rss.xml' }],
