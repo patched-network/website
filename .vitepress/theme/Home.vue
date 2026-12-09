@@ -19,7 +19,9 @@ const recent = posts.slice(0, 4);
     <section class="links container" aria-label="Projects">
       <div v-for="l in fm.links" :key="l.href" class="link-card">
         <span class="eyebrow">{{ l.eyebrow }}</span>
-        <a class="main-link" :href="l.href" :rel="l.external ? 'noopener' : undefined">
+        <!-- target="_self": same-origin hrefs like /vue-skuilder/ are a Netlify proxy, not VitePress
+             pages; any target attribute makes the VitePress router leave the click alone. -->
+        <a class="main-link" :href="l.href" target="_self" :rel="l.external ? 'noopener' : undefined">
           <span v-if="l.wordmark === 'lp'" class="title wordmark"><LpWordmark /></span>
           <span v-else-if="l.wordmark === 'sk'" class="title with-mark"><SkMark />{{ l.title }}</span>
           <span v-else class="title">{{ l.title }}</span>

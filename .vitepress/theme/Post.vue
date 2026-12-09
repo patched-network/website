@@ -25,7 +25,7 @@ const historical = computed(() => fm.value.historical ?? (!!iso.value && iso.val
     </header>
     <aside v-if="isPost && historical" class="archived">
       An early post, kept as a record. Some details have since moved on; the
-      <a href="/vue-skuilder/">docs</a> describe how things work now.
+      <a href="/vue-skuilder/" target="_self">docs</a> describe how things work now.
     </aside>
     <Content />
   </article>
